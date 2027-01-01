@@ -17,7 +17,12 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
-from accounts.views import ProfileView, AdminDashboardView,PatientRegistrationView
+from accounts.views import (
+    ProfileView,
+    AdminDashboardView,
+    PatientRegistrationView,
+    WalkInPatientActivationView
+)
 
 from rest_framework_simplejwt.views import (TokenObtainPairView,TokenRefreshView,)
 
@@ -38,6 +43,7 @@ urlpatterns = [
     path('api/analytics/',include('analytics.urls')),
     path('api/notifications/',include('notifications.urls')),
     path('api/ai/',include('ai_assistant.urls')),
+    path('api/auth/activate-walkin/',WalkInPatientActivationView.as_view(),name='activate-walkin'),
 
 
 ]

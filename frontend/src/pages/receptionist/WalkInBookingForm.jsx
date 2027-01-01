@@ -9,6 +9,8 @@ import {
   AlertCircle,
   Ticket,
   RefreshCw,
+  Copy,
+  ExternalLink,
 } from 'lucide-react'
 
 import api from '../../services/api'
@@ -37,6 +39,7 @@ const WalkInBookingForm = () => {
 
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
+  const [copied, setCopied] = useState(false)
 
   const today = new Date(
     Date.now() - new Date().getTimezoneOffset() * 60000
@@ -69,13 +72,29 @@ const WalkInBookingForm = () => {
       [name]: value,
     }))
   }
+  const handleCopyActivationLink = async () => {
+    if (!result?.activation_link) return
 
+    try {
+      await navigator.clipboard.writeText(
+        result.activation_link
+      )
+
+      setCopied(true)
+
+    } catch {
+      setError(
+        'Unable to copy link. Please copy it manually.'
+      )
+    }
+  }
   // Submit Walk-in Booking
   const handleSubmit = async (e) => {
     e.preventDefault()
 
     setError('')
     setResult(null)
+    setCopied(false)
     setBookingLoading(true)
 
     try {
@@ -225,6 +244,90 @@ const WalkInBookingForm = () => {
               ? 'New patient account and profile created.'
               : 'Existing patient account successfully reused.'}
           </p>
+          {/* Patient Account Activation */}
+
+          {result.activation_link ? (
+
+            <div className="mt-5 bg-blue-50 border border-blue-200 rounded-xl p-5">
+
+              <div className="flex items-center gap-2 text-blue-800 font-bold">
+
+                <CheckCircle size={20} />
+
+                Patient Account Activation Ready
+
+              </div>
+
+              <p className="text-sm text-blue-700 mt-2">
+                Share this secure activation link with the patient
+                so they can create their password and activate
+                their MediFlow account.
+              </p>
+
+              <div className="mt-4">
+
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Activation Link
+                </label>
+
+                <input
+                  type="text"
+                  readOnly
+                  value={result.activation_link}
+                  onClick={(e) => e.target.select()}
+                  className="w-full bg-white border border-blue-200 rounded-lg px-3 py-3 text-sm text-gray-700"
+                />
+
+              </div>
+
+              <div className="flex flex-wrap gap-3 mt-4">
+
+                <button
+                  type="button"
+                  onClick={handleCopyActivationLink}
+                  className="flex items-center gap-2 bg-blue-700 text-white px-4 py-3 rounded-lg font-semibold hover:bg-blue-800"
+                >
+
+                  <Copy size={17} />
+
+                  {copied ? 'Copied Successfully!' : 'Copy Activation Link'}
+
+                </button>
+
+                <a
+                  href={result.activation_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 bg-white border border-blue-300 text-blue-700 px-4 py-3 rounded-lg font-semibold hover:bg-blue-100"
+                >
+
+                  <ExternalLink size={17} />
+
+                  Open Link
+
+                </a>
+
+              </div>
+
+              <p className="text-xs text-blue-700 mt-4">
+                Security Note: This is a one-time activation link.
+                Share it securely with the intended patient.
+              </p>
+
+            </div>
+
+          ) : (
+
+            <div className="mt-5 bg-gray-50 border border-gray-200 rounded-xl p-4">
+
+              <p className="text-sm text-gray-600">
+                This patient account already has a usable password.
+                No activation link is required.
+              </p>
+
+            </div>
+
+          )}
 
         </div>
       )}

@@ -1,7 +1,11 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
+
 import Register from './pages/auth/Register'
 import Login from './pages/auth/Login'
+import ActivateWalkIn from './pages/auth/ActivateWalkIn'
+
 import ProtectedRoute from './components/ProtectedRoute'
+
 import AdminDashboard from './pages/admin/AdminDashboard'
 import DoctorDashboard from './pages/doctor/DoctorDashboard'
 import ReceptionistDashboard from './pages/receptionist/ReceptionistDashboard'
@@ -12,6 +16,7 @@ const DashboardPlaceholder = ({ title }) => (
     <h1 className="text-3xl font-bold text-primary">
       {title}
     </h1>
+
     <p className="text-gray-500 mt-2">
       Welcome to MediFlow Clinic Management System.
     </p>
@@ -19,11 +24,22 @@ const DashboardPlaceholder = ({ title }) => (
 )
 
 function App() {
+
   return (
     <Routes>
 
+      {/* Authentication Routes */}
+
       <Route path="/login" element={<Login />} />
+
       <Route path="/register" element={<Register />} />
+
+      <Route
+        path="/activate-walkin"
+        element={<ActivateWalkIn />}
+      />
+
+      {/* Admin Dashboard */}
 
       <Route
         path="/admin/dashboard"
@@ -34,6 +50,8 @@ function App() {
         }
       />
 
+      {/* Doctor Dashboard */}
+
       <Route
         path="/doctor/dashboard"
         element={
@@ -42,6 +60,8 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+      {/* Receptionist Dashboard */}
 
       <Route
         path="/receptionist/dashboard"
@@ -52,6 +72,8 @@ function App() {
         }
       />
 
+      {/* Patient Dashboard */}
+
       <Route
         path="/patient/dashboard"
         element={
@@ -60,6 +82,8 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+      {/* Unauthorized Page */}
 
       <Route
         path="/unauthorized"
@@ -72,8 +96,17 @@ function App() {
         }
       />
 
-      <Route path="/" element={<Navigate to="/login" replace />} />
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      {/* Default Routes */}
+
+      <Route
+        path="/"
+        element={<Navigate to="/login" replace />}
+      />
+
+      <Route
+        path="*"
+        element={<Navigate to="/login" replace />}
+      />
 
     </Routes>
   )

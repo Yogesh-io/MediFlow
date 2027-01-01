@@ -1,4 +1,3 @@
-
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -20,6 +19,11 @@ from patients.models import PatientProfile
 from django.db.models import Q
 from queue_management.models import QueueEntry
 from queue_management.serializers import QueueEntrySerializer
+from django.conf import settings
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
+from urllib.parse import urlencode
 
 from .serializers import WalkInAppointmentSerializer
 
@@ -398,6 +402,31 @@ class WalkInAppointmentBookingView(APIView):
             )
 
             patient_created = True
+        # Generate Activation Link for Patients
+        # who do not have a usable password
+
+        activation_link = None
+
+        if not patient.has_usable_password():
+
+            uid = urlsafe_base64_encode(
+                force_bytes(patient.pk)
+            )
+
+            token = default_token_generator.make_token(
+                patient
+            )
+
+            frontend_url = settings.FRONTEND_URL.rstrip("/")
+
+            query_params = urlencode({
+                "uid": uid,
+                "token": token
+            })
+
+            activation_link = (
+                f"{frontend_url}/activate-walkin?{query_params}"
+            )
 
         # Create Appointment
         appointment = Appointment.objects.create(
@@ -467,6 +496,7 @@ class WalkInAppointmentBookingView(APIView):
                     'name': patient.get_full_name(),
                     'phone': patient.phone,
                 },
+                'activation_link': activation_link,
                 'appointment': AppointmentSerializer(
                     appointment
                 ).data,
