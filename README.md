@@ -76,6 +76,27 @@ The application provides separate dashboards and role-based access for Admins, D
 - Queue status notifications
 - Consultation completion notifications
 
+
+## Application Screenshots
+
+### Login Page
+![MediFlow Login](docs/screenshots/login.png)
+
+### Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Doctor Dashboard
+![Doctor Dashboard](docs/screenshots/doctor-dashboard.png)
+
+### Receptionist Dashboard
+![Receptionist Dashboard](docs/screenshots/receptionist-dashboard.png)
+
+### Queue Management
+![Queue Management](docs/screenshots/queue-management.png)
+
+### Patient Dashboard
+![Patient Dashboard](docs/screenshots/patient-dashboard.png)
+
 ## Technology Stack
 
 ### Frontend
